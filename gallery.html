@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery – 10‑Ruby</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600&display=swap">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #f9d4ff 0%, #f3b8ff 30%, #d9b1ff 60%, #e6d4ff 100%);
+      min-height: 100vh;
+      color: #4a148c;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 28px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(220, 160, 255, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Comfortaa', cursive;
+      font-size: 1.3rem;
+      color: #aa26c7;
+      text-shadow: 1px 1px 0 #ff7ced;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #6a1b9a;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #d500f9;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.active {
+      color: #8e24aa;
+      border-bottom: 2px solid #d500f9;
+      padding-bottom: 2px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 30px 20px 50px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    header h1 {
+      font-family: 'Comfortaa', cursive;
+      font-size: 2rem;
+      color: #9c27b0;
+      text-shadow: 2px 2px 0 #e1bee7;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #aa00ff;
+      font-weight: 600;
+    }
+
+    .emoji-row {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 2px solid #ba6ac1;
+      border-radius: 30px;
+      padding: 7px 18px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.85);
+      color: #7b1fa2;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(123, 31, 162, 0.4);
+    }
+
+    /* Photo Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(142, 36, 170, 0.16);
+      border: 2px solid rgba(220, 160, 255, 0.9);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      animation: popIn 0.4s ease both;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(142, 36, 170, 0.25);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #e9e2f3, #f3e5f5);
+      color: #9c27b0;
+    }
+
+    .photo-info {
+      padding: 12px 14px 14px;
+    }
+
+    .photo-info .tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #7b1fa2;
+      background: #ffe4f5;
+      border-radius: 20px;
+      padding: 2px 10px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .photo-info h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4a148c;
+      margin-bottom: 4px;
+    }
+
+    .photo-info p {
+      font-size: 0.78rem;
+      color: #6a1b9a;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(142, 36, 170, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(123, 31, 162, 0.35);
+      animation: popIn 0.3s ease;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-inner .photo-placeholder {
+      width: 100%;
+      height: 260px;
+      background: linear-gradient(135deg, #e9e2f3, #f3e5f5);
+      color: #9c27b0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 900;
+    }
+
+    .lightbox-body {
+      padding: 20px 24px 24px;
+    }
+
+    .lightbox-body h3 {
+      font-family: 'Comfortaa', cursive;
+      color: #aa26c7;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .lightbox-body p {
+      font-size: 0.9rem;
+      color: #6a1b9a;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 24px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(123, 31, 162, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      font-size: 0.8rem;
+      color: #6a1b9a;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">10‑Ruby</span>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="classmates.html">Classmates</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="gallery.html" class="active">Gallery</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <header>
+    <h1>Class Highlights</h1>
+    <p>Come with us to our journey!</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterPhotos('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPhotos('outings', this)">Outings</button>
+    <button class="filter-btn" onclick="filterPhotos('sports', this)">Sports</button>
+    <button class="filter-btn" onclick="filterPhotos('projects', this)">Projects</button>
+    <button class="filter-btn" onclick="filterPhotos('events', this)">Events</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid"></div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <div class="photo-placeholder" id="lbPlaceholder">✨</div>
+    <div class="lightbox-body">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025‑2026 10‑Ruby · All rights reserved</footer>
+
+<script>
+  // Photo data — replace src values with your actual image paths when you have real photos!
+  // e.g., src: "photos/nature_trail.jpg"
+  const photos = [
+    {
+      id: 1, category: "outings",
+      title: "Camping",
+      caption: "We took care of the younger kids and had an overnight camp.",
+      src: "https://placehold.co/400x300/a5d6a7/1b5e20?text=Nature+Trail"
+    },
+    {
+      id: 2, category: "sports",
+      title: "Intramurals",
+      caption: "10‑Ruby as Yellow tigers",
+      src: "intramurals.heic"
+    },
+    {
+      id: 3, category: "events",
+      title: "Food Fair",
+      caption: "Sinamak!",
+      src: "foodfair.heic"
+    },
+    {
+      id: 4, category: "events",
+      title: "CAT Graduation",
+      caption: "Were finished!!",
+      src: "Graduation.heic"
+    },
+    {
+      id: 5, category: "events",
+      title: "Christmas Party",
+      caption: "Best day ever!",
+      src: "XMAS.heic"
+    },
+    {
+      id: 6, category: "projects",
+      title: "Peace Congress",
+      caption: "We were so nervous!",
+      src: "peace.jpg"
+    },
+    {
+      id: 7, category: "projects",
+      title: "Sabyang Pagbikas",
+      caption: "Hardest day ever!",
+      src: "sabayang.heic"
+    },
+  ];
+
+  let currentFilter = "all";
+
+  function buildCard(photo, index) {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+    card.dataset.category = photo.category;
+    card.style.animationDelay = `${index * 0.05}s`;
+    card.onclick = () => openLightbox(photo);
+
+    let visual;
+    if (photo.src.startsWith("https:")) {
+      visual = `<img src="${photo.src}" alt="${photo.title}" loading="lazy">`;
+    } else {
+      visual = `<div class="photo-placeholder">${photo.title[0]}</div>`;
+    }
+
+    const tagLabel = {
+      "outings": "Outings",
+      "sports": "Sports",
+      "projects": "Projects",
+      "events": "Events"
+    }[photo.category] || photo.category;
+
+    card.innerHTML = `
+      ${visual}
+      <div class="photo-info">
+        <span class="tag">${tagLabel}</span>
+        <h3>${photo.title}</h3>
+        <p>${photo.caption}</p>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderGallery(filter = "all") {
+    const grid = document.getElementById("galleryGrid");
+    grid.innerHTML = "";
+    const filtered = filter === "all" ? photos : photos.filter(p => p.category === filter);
+    filtered.forEach((photo, i) => grid.appendChild(buildCard(photo, i)));
+  }
+
+  function filterPhotos(category, btn) {
+    currentFilter = category;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderGallery(category);
+  }
+
+  function openLightbox(photo) {
+    const lb = document.getElementById("lbPlaceholder");
+    if (photo.src.startsWith("https:")) {
+      lb.innerHTML = `<img src="${photo.src}" alt="${photo.title}" style="width:100%;height:260px;object-fit:cover;display:block;">`;
+    } else {
+      lb.innerHTML = "📷";
+      lb.style.background = "linear-gradient(135deg, #e9e2f3, #f3e5f5)";
+      lb.style.color = "#9c27b0";
+    }
+    document.getElementById("lbTitle").textContent = photo.title;
+    document.getElementById("lbDesc").textContent = photo.caption;
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function closeLightbox(e) {
+    if (e.target === document.getElementById("lightbox")) {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+  }
+
+  renderGallery();
+</script>
+
+</body>
+</html>

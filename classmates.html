@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Classmates, 10-Ruby</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600&display=swap">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #f9d4ff 0%, #f3b8ff 30%, #d9b1ff 60%, #e6d4ff 100%);
+      min-height: 100vh;
+      color: #4a148c;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 28px;
+      background: rgba(244, 200, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255,255,255,0.85);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Comfortaa', cursive;
+      font-size: 1.3rem;
+      color: #aa26c7;
+      text-shadow: 1px 1px 0 #ff7ced;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #6a1b9a;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #d500f9;
+      transform: translateY(-1px);
+    }
+
+    .nav-links a.active {
+      color: #8e24aa;
+      border-bottom: 2px solid #d500f9;
+      padding-bottom: 2px;
+    }
+
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 28px 16px 44px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-family: 'Comfortaa', cursive;
+      font-size: 2rem;
+      color: #9c27b0;
+      text-shadow: 2px 2px 0 #e1bee7;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #aa00ff;
+      font-weight: 600;
+    }
+
+    .emoji-row {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      letter-spacing: 4px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(142, 36, 170, 0.16);
+      border: 2px solid rgba(220, 160, 255, 0.9);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .name-row input {
+      flex: 1;
+    }
+
+    input,
+    select {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border: 2px solid #ba6ac1;
+      border-radius: 12px;
+      outline: none;
+      background: #f9e6ff;
+      color: #4a148c;
+      transition: border 0.2s, background 0.2s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #9c27b0;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(156, 39, 176, 0.15);
+    }
+
+    input::placeholder {
+      color: #ba6ac1;
+      font-weight: 600;
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .select-wrapper::after {
+      content: "▼";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9c27b0;
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 0;
+      cursor: pointer;
+      flex: 1;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #ba6ac1, #e91e8c);
+      color: white;
+      box-shadow: 0 4px 14px rgba(233, 30, 98, 0.35);
+    }
+
+    .btn-add:hover {
+      box-shadow: 0 6px 18px rgba(233, 30, 98, 0.45);
+    }
+
+    .btn-show {
+      background: linear-gradient(135deg, #7b1fa2, #4a148c);
+      color: white;
+      box-shadow: 0 4px 14px rgba(123, 31, 162, 0.35);
+    }
+
+    .btn-show:hover {
+      box-shadow: 0 6px 18px rgba(123, 31, 162, 0.45);
+    }
+
+    .list-card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(142, 36, 170, 0.16);
+      border: 2px solid rgba(220, 160, 255, 0.9);
+    }
+
+    .list-card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .classmate-item {
+      background: linear-gradient(135deg, #e9e2f3, #f3e5f5);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-left: 3px solid #9c27b0;
+      font-size: 0.88rem;
+      color: #4a148c;
+      font-weight: 600;
+      line-height: 1.5;
+      animation: popIn 0.3s ease;
+    }
+
+    .classmate-item:last-child {
+      margin-bottom: 0;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #aa26c7;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      font-size: 0.8rem;
+      color: #6a1b9a;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">10‑Ruby</span>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="classmates.html" class="active">Classmates</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <header>
+    <h1>Grade‑10 Classmates</h1>
+    <p>Amante, Railey & Mendez, Calev</p>
+  </header>
+
+  <div class="card">
+    <div class="input-group">
+      <div class="name-row">
+        <input type="text" id="inputFirstName" placeholder="First Name" />
+        <input type="text" id="inputLastName" placeholder="Last Name" />
+      </div>
+      <div class="select-wrapper">
+        <select id="inputSection">
+          <option value="">Select Section</option>
+          <option value="Ruby">Ruby</option>
+          <option value="Emerald">Emerald</option>
+        </select>
+      </div>
+      <div class="select-wrapper">
+        <select id="inputSubject">
+          <option value="">Select Favorite Subject</option>
+          <option value="English">English</option>
+          <option value="Science">Science</option>
+          <option value="Social Studies">Social Studies</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Music">Music</option>
+          <option value="ICT">ICT</option>
+          <option value="CAT">CAT</option>
+          <option value="TLE">TLE</option>
+          <option value="PE">PE</option>
+          <option value="Filipino">Filipino</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-add" onclick="addClassmate()">Add Classmate</button>
+      <button class="btn-show" onclick="renderList()">Show List</button>
+    </div>
+  </div>
+
+  <div class="list-card">
+    <h2>Classmate List</h2>
+    <div id="classmateList"></div>
+  </div>
+
+</div>
+
+<footer>© 2025‑2026 10‑Ruby · All rights reserved</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  class Classmate {
+    constructor(first_name, last_name, section, favorite_subject) {
+      this.first_name = first_name;
+      this.last_name  = last_name;
+      this.section = section;
+      this.favorite_subject = favorite_subject;
+    }
+    get fullName() { return `${this.first_name} ${this.last_name}`; }
+    introduce() {
+      return `Hi! I am ${this.fullName} from ${this.section}. My favorite subject is ${this.favorite_subject}.`;
+    }
+  }
+
+  const classmates = [
+    new Classmate("Railey", "Amante", "Ruby", "Science"),
+    new Classmate("Sarveen", "Gill", "Ruby", "Mathematics"),
+    new Classmate("Nicolle", "Tomas", "Ruby", "English"),
+    new Classmate("Enya", "Flores", "Ruby", "Social Studies"),
+    new Classmate("Sasha", "Ignacio", "Ruby", "Physical Education"),
+  ];
+
+  function renderList() {
+    const container = document.getElementById("classmateList");
+    container.innerHTML = "";
+    classmates.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "classmate-item";
+      div.textContent = c.introduce();
+      container.appendChild(div);
+    });
+  }
+
+  function addClassmate() {
+    const firstName = document.getElementById("inputFirstName").value.trim();
+    const lastName  = document.getElementById("inputLastName").value.trim();
+    const section   = document.getElementById("inputSection").value;
+    const subject   = document.getElementById("inputSubject").value;
+    if (!firstName || !lastName || !section || !subject) {
+      showToast("Please fill in the blanks");
+      return;
+    }
+    classmates.push(new Classmate(firstName, lastName, section, subject));
+    document.getElementById("inputFirstName").value = "";
+    document.getElementById("inputLastName").value  = "";
+    document.getElementById("inputSection").value   = "";
+    document.getElementById("inputSubject").value   = "";
+    showToast(`${firstName} ${lastName} has been added`);
+    renderList();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+
+  renderList();
+</script>
+
+</body>
+</html>
